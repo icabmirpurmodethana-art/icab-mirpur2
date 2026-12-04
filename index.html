@@ -4,11 +4,572 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>কেন্দ্রীয় সম্মেলন ২০২৭ — ফটো ফ্রেম জেনারেটর</title>
-  <!-- Tailwind CSS ও বাংলা ফন্ট লোড হয় -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #060b14;
+      color: #f1f5f9;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .btn-outline {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: #1e293b;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .preview-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 24px 24px;
+      border: 1px solid #334155;
+      position: relative;
+      touch-action: none;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      font-size: 13px;
+      color: #cbd5e1;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #020617;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-small {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: #334155;
+    }
+
+    .btn-download {
+      width: 100%;
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-download:hover {
+      background: #047857;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #fbbf24;
+      margin-top: 6px;
+    }
+
+    .status.ok {
+      color: #6ee7b7;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100">
-  <!-- বাম পাশে: ছবি আপলোড, জুম, পজিশন, ঘোরানো, নাম/পদবি ও ডাউনলোড কন্ট্রোল -->
-  <!-- ডান পাশে: লাইভ স্কয়ার ক্যানভাস প্রিভিউ ও ফ্রেম লেয়ার -->
-  <canvas id="frameCanvas" width="1080" height="1080"></canvas>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">কেন্দ্রীয় সম্মেলন ২০২৭ • ফটো ফ্রেম</span>
+        <h1>প্রোফাইল ফ্রেম জেনারেটর</h1>
+        <p class="subtitle">নিজের ছবি আপলোড করুন, জুম বা পজিশন ঠিক করুন এবং PNG ডাউনলোড করুন</p>
+      </div>
+      <button type="button" class="btn-outline" id="resetBtn">রিসেট করুন</button>
+    </header>
+
+    <div class="grid">
+      <!-- বাম পাশে প্রিভিউ -->
+      <div class="card">
+        <div class="preview-box">
+          <canvas id="frameCanvas" width="1080" height="1080"></canvas>
+        </div>
+        <p class="hint">ছবির ওপর মাউস বা আঙুল দিয়ে টেনে পজিশন ঠিক করতে পারেন</p>
+      </div>
+
+      <!-- ডান পাশে কন্ট্রোল -->
+      <div class="card">
+        <div class="section">
+          <label class="label" for="photoInput">১. আপনার ছবি নির্বাচন করুন</label>
+          <input type="file" id="photoInput" accept="image/*" />
+        </div>
+
+        <div class="section">
+          <label class="label" for="frameInput">২. কাস্টম ফ্রেম ফাইল (ঐচ্ছিক — না দিলে <code>frame.png</code> লোড হবে)</label>
+          <input type="file" id="frameInput" accept="image/*" />
+          <div id="frameStatus" class="status">frame.png লোড হচ্ছে...</div>
+        </div>
+
+        <div class="section">
+          <div class="row-between">
+            <span>জুম (Zoom)</span>
+            <span id="zoomVal">100%</span>
+          </div>
+          <input type="range" id="zoomRange" min="0.4" max="2.5" step="0.01" value="1" />
+        </div>
+
+        <div class="section">
+          <div class="row-between">
+            <span>ডানে-বামে (Horizontal)</span>
+            <span id="xVal">0px</span>
+          </div>
+          <input type="range" id="xRange" min="-500" max="500" step="2" value="0" />
+        </div>
+
+        <div class="section">
+          <div class="row-between">
+            <span>উপরে-নিচে (Vertical)</span>
+            <span id="yVal">0px</span>
+          </div>
+          <input type="range" id="yRange" min="-500" max="500" step="2" value="0" />
+        </div>
+
+        <div class="section">
+          <label class="label" for="nameInput">৩. নাম বা পরিচয় (ঐচ্ছিক ব্যাজ)</label>
+          <input type="text" id="nameInput" placeholder="যেমন: মো. রাশেদুল ইসলাম" />
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-small" id="rotateBtn">৯০° ঘোরান</button>
+          <button type="button" class="btn-small" id="flipBtn">ফ্লিপ (Flip)</button>
+          <button type="button" class="btn-small" id="centerBtn">মাঝখানে আনুন</button>
+        </div>
+
+        <button type="button" class="btn-download" id="downloadBtn">ছবি ডাউনলোড করুন (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("frameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const photoInput = document.getElementById("photoInput");
+    const frameInput = document.getElementById("frameInput");
+    const frameStatus = document.getElementById("frameStatus");
+    const zoomRange = document.getElementById("zoomRange");
+    const xRange = document.getElementById("xRange");
+    const yRange = document.getElementById("yRange");
+    const zoomVal = document.getElementById("zoomVal");
+    const xVal = document.getElementById("xVal");
+    const yVal = document.getElementById("yVal");
+    const nameInput = document.getElementById("nameInput");
+
+    const rotateBtn = document.getElementById("rotateBtn");
+    const flipBtn = document.getElementById("flipBtn");
+    const centerBtn = document.getElementById("centerBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let userImg = null;
+    let frameImg = new Image();
+    let frameLoaded = false;
+
+    let state = {
+      zoom: 1,
+      x: 0,
+      y: 0,
+      rotation: 0,
+      flipX: false,
+      name: ""
+    };
+
+    // একই রিপোজিটরিতে থাকা frame.png লোড করা
+    frameImg.onload = () => {
+      frameLoaded = true;
+      frameStatus.textContent = "frame.png সফলভাবে লোড হয়েছে।";
+      frameStatus.className = "status ok";
+      render();
+    };
+    frameImg.onerror = () => {
+      frameLoaded = false;
+      frameStatus.textContent = "frame.png পাওয়া যায়নি—উপর থেকে ফ্রেম ফাইল সিলেক্ট করুন।";
+      frameStatus.className = "status";
+      render();
+    };
+    frameImg.src = "frame.png";
+
+    function render() {
+      const size = canvas.width;
+      ctx.clearRect(0, 0, size, size);
+
+      // ব্যাকগ্রাউন্ড
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, size, size);
+
+      // ব্যবহারকারীর ছবি আঁকা
+      if (userImg) {
+        ctx.save();
+        ctx.translate(size / 2 + state.x, size / 2 + state.y);
+        ctx.rotate((state.rotation * Math.PI) / 180);
+        ctx.scale(state.flipX ? -state.zoom : state.zoom, state.zoom);
+
+        const ratio = Math.max(size / userImg.width, size / userImg.height);
+        const drawW = userImg.width * ratio;
+        const drawH = userImg.height * ratio;
+        ctx.drawImage(userImg, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 28px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("আপনার ছবি নির্বাচন করুন", size / 2, size / 2 - 20);
+      }
+
+      // ফ্রেমের ছবি ওভারলে করা
+      if (frameLoaded) {
+        ctx.drawImage(frameImg, 0, 0, size, size);
+      }
+
+      // নাম যুক্ত থাকলে নিচে ব্যাজ দেখানো
+      if (state.name.trim()) {
+        const text = state.name.trim();
+        ctx.save();
+        ctx.font = "700 32px sans-serif";
+        const textWidth = ctx.measureText(text).width;
+        const boxW = Math.min(size - 80, textWidth + 56);
+        const boxH = 56;
+        const boxX = (size - boxW) / 2;
+        const boxY = size - 110;
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 16);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, size / 2, boxY + boxH / 2 + 1);
+        ctx.restore();
+      }
+    }
+
+    function syncInputs() {
+      zoomRange.value = state.zoom;
+      xRange.value = state.x;
+      yRange.value = state.y;
+      zoomVal.textContent = Math.round(state.zoom * 100) + "%";
+      xVal.textContent = state.x + "px";
+      yVal.textContent = state.y + "px";
+    }
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          userImg = img;
+          state.zoom = 1;
+          state.x = 0;
+          state.y = 0;
+          state.rotation = 0;
+          state.flipX = false;
+          syncInputs();
+          render();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    frameInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          frameImg = img;
+          frameLoaded = true;
+          frameStatus.textContent = "কাস্টম ফ্রেম লোড হয়েছে।";
+          frameStatus.className = "status ok";
+          render();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    zoomRange.addEventListener("input", () => {
+      state.zoom = parseFloat(zoomRange.value);
+      syncInputs();
+      render();
+    });
+
+    xRange.addEventListener("input", () => {
+      state.x = parseInt(xRange.value, 10);
+      syncInputs();
+      render();
+    });
+
+    yRange.addEventListener("input", () => {
+      state.y = parseInt(yRange.value, 10);
+      syncInputs();
+      render();
+    });
+
+    nameInput.addEventListener("input", () => {
+      state.name = nameInput.value;
+      render();
+    });
+
+    rotateBtn.addEventListener("click", () => {
+      state.rotation = (state.rotation + 90) % 360;
+      render();
+    });
+
+    flipBtn.addEventListener("click", () => {
+      state.flipX = !state.flipX;
+      render();
+    });
+
+    centerBtn.addEventListener("click", () => {
+      state.x = 0;
+      state.y = 0;
+      syncInputs();
+      render();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state = { zoom: 1, x: 0, y: 0, rotation: 0, flipX: false, name: "" };
+      nameInput.value = "";
+      photoInput.value = "";
+      userImg = null;
+      syncInputs();
+      render();
+    });
+
+    // মাউস ও টাচ দিয়ে ড্র্যাগ করে ছবি সরানো
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    canvas.addEventListener("mousedown", (e) => {
+      if (!userImg) return;
+      dragging = true;
+      const pos = getPointerPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      const pos = getPointerPos(e);
+      state.x = Math.max(-500, Math.min(500, Math.round(state.x + (pos.x - lastX))));
+      state.y = Math.max(-500, Math.min(500, Math.round(state.y + (pos.y - lastY))));
+      lastX = pos.x;
+      lastY = pos.y;
+      syncInputs();
+      render();
+    });
+
+    window.addEventListener("mouseup", () => {
+      dragging = false;
+    });
+
+    canvas.addEventListener("touchstart", (e) => {
+      if (!userImg) return;
+      dragging = true;
+      const pos = getPointerPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+    }, { passive: true });
+
+    canvas.addEventListener("touchmove", (e) => {
+      if (!dragging) return;
+      const pos = getPointerPos(e);
+      state.x = Math.max(-500, Math.min(500, Math.round(state.x + (pos.x - lastX))));
+      state.y = Math.max(-500, Math.min(500, Math.round(state.y + (pos.y - lastY))));
+      lastX = pos.x;
+      lastY = pos.y;
+      syncInputs();
+      render();
+    }, { passive: true });
+
+    window.addEventListener("touchend", () => {
+      dragging = false;
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "sommelon-2027-frame.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    syncInputs();
+    render();
+  </script>
 </body>
 </html>
